@@ -14,12 +14,35 @@
 
 ```bash
 cd ag-film-optics
-python -m pip install -e ".[dev,gui]"
+py -3 -m pip install -e ".[dev,gui]"
 ```
+
+Windows では `python` より `py -3` の方が確実なことがあります。
+
+### コマンドが見つからない場合（Windows）
+
+`ag-film-optics` は Python の `Scripts` フォルダに入ります。このフォルダが PATH に無いと、次のエラーになります。
+
+```text
+ag-film-optics: The term 'ag-film-optics' is not recognized ...
+```
+
+その場合は **モジュール起動**を使ってください（PATH 不要）。
+
+```powershell
+py -3 -m ag_film_optics.cli gui
+py -3 -m ag_film_optics.cli run --mode internal --phi 0.05 --out results/internal
+```
+
+恒久対応するなら、例えば次をユーザー PATH に追加します。
+
+`C:\Users\<ユーザー名>\AppData\Local\Programs\Python\Python313\Scripts`
 
 ## 使い方
 
 ### CLI
+
+`ag-film-optics` が PATH にある場合:
 
 ```bash
 # 内部散乱のみのヘイズ
@@ -38,10 +61,20 @@ ag-film-optics sweep --kind phi --values 0.01,0.03,0.05,0.08 --out results/sweep
 ag-film-optics gui
 ```
 
+PATH に無い場合の同等コマンド（推奨・Windows）:
+
+```powershell
+py -3 -m ag_film_optics.cli run --mode internal --phi 0.05 --thickness-um 5 --out results/internal
+py -3 -m ag_film_optics.cli run --mode surface --heightmap examples/sample_vertscan_aISO.csv --out results/surface
+py -3 -m ag_film_optics.cli run --mode both --heightmap examples/sample_vertscan_aISO.csv --sparkle --out results/both
+py -3 -m ag_film_optics.cli sweep --kind phi --values 0.01,0.03,0.05,0.08 --out results/sweep
+py -3 -m ag_film_optics.cli gui
+```
+
 サンプル高さマップの生成:
 
 ```bash
-python examples/make_sample_heightmap.py
+py -3 examples/make_sample_heightmap.py
 ```
 
 ### VertScan 入力
@@ -66,7 +99,7 @@ aISO-1.0 エクスポート（`.csv` / `.txt` / `.xlsx`）を想定します。
 ## テスト
 
 ```bash
-pytest -q
+py -3 -m pytest -q
 ```
 
 ## ライセンス
