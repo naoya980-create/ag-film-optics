@@ -21,6 +21,7 @@ dependencies = [
 gui = ["PySide6>=6.6"]
 numba = ["numba>=0.59"]
 dev = ["pytest>=8.0", "PySide6>=6.6"]
+build = ["pyinstaller>=6.0", "PySide6>=6.6"]
 
 [project.scripts]
 ag-film-optics = "ag_film_optics.cli:main"

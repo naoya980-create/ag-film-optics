@@ -10,7 +10,31 @@
 
 実測との厳密一致より、処方・表面・マスク条件変更に対する**相対比較・傾向予測**を目的とします。
 
-## セットアップ
+## Python 不要で GUI を使う（Windows）
+
+[GitHub Releases](https://github.com/naoya980-create/ag-film-optics/releases) の `ag-film-optics-windows.zip` を使えば、**Python 未導入の PC でも** GUI を起動できます。
+
+1. 最新 Release から `ag-film-optics-windows.zip` をダウンロード
+2. 任意のフォルダに展開する（フォルダごと必要。EXE 単体のコピーでは動きません）
+3. `ag-film-optics.exe` をダブルクリック
+
+Windows の SmartScreen などで「不明な発行元」と出る場合は「詳細情報」→「実行」で起動できます（コード署名なしの研究用ビルドのため）。
+
+### 開発者向け: スタンドアロンビルド
+
+Python が入った開発機で:
+
+```powershell
+cd ag-film-optics
+powershell -ExecutionPolicy Bypass -File packaging/build_windows.ps1
+```
+
+成果物:
+
+- `dist/ag-film-optics/ag-film-optics.exe` … 起動用 EXE（同フォルダ一式が必要）
+- `dist/ag-film-optics-windows.zip` … 配布用 ZIP
+
+## セットアップ（開発用・Python あり）
 
 ```bash
 cd ag-film-optics

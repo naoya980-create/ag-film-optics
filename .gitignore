@@ -4,6 +4,7 @@ __pycache__/
 .eggs/
 dist/
 build/
+*.spec.bak
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
